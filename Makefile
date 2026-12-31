@@ -1,15 +1,21 @@
 PYTHON = python3
+PACMAN = uv sync
+DEBUG_ARGS = -m pdb
+
 MAIN = a_maze_ing.py
 CONFIG = config.txt
+
 MYPY_ARGS = --warn-return-any --warn-unused-ignores --ignore-missing-imports \
 			--disallow-untyped-defs --check-untyped-defs
 
-install: ;
+install:
+	@$(PACMAN)
 
 run:
 	@$(PYTHON) $(MAIN) $(CONFIG)
 
-debug: ;
+debug:
+	@$(PYTHON) $(DEBUG_ARGS) $(MAIN)
 
 clean:
 	@find . -type d \( -name ".mypy_cache" -o -name "__pycache__" \) -prune -exec rm -rf {} +
